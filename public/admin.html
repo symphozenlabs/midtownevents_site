@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin | Midtown Events</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<div class="top">
+  <header class="wrap bar">
+    <a href="/" aria-label="Midtown Events website"><img class="logo" src="/assets/logo.webp" width="720" height="230" alt="Midtown Events"></a>
+    <button class="call" id="signout" type="button" hidden>Sign out</button>
+  </header>
+</div>
+
+<main class="wrap admin">
+  <noscript>The admin page needs JavaScript turned on.</noscript>
+
+  <form id="login" class="login" hidden novalidate>
+    <h1>Admin sign in</h1>
+    <p id="intro" hidden>First time here: create the password for this login.</p>
+    <label>Email <input name="email" type="email" autocomplete="username"></label>
+    <label id="code" hidden>Setup code <input name="code" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+    <label>Password <input name="password" type="password"></label>
+    <label id="repeat" hidden>Repeat password <input name="repeat" type="password" autocomplete="new-password"></label>
+    <p class="note" role="alert"></p>
+    <button class="btn dark">Sign in</button>
+  </form>
+
+  <div id="editor" hidden>
+    <h1>Event on the home page</h1>
+    <p class="status" id="status"></p>
+
+    <form id="event-form" novalidate>
+      <label class="check"><input type="checkbox" name="visible"> Show this event on the website</label>
+      <label class="wide">Event name <input name="name" maxlength="60"></label>
+      <label>First day <input name="startDate" type="date"></label>
+      <label>Last day <input name="endDate" type="date"></label>
+      <label>Opens <input name="opens" type="time"></label>
+      <label>Closes <input name="closes" type="time"></label>
+      <label class="wide">Venue <input name="venue" maxlength="100"></label>
+      <label class="wide">Message (optional) <textarea name="message" rows="3" maxlength="200"></textarea></label>
+      <label>Button text <input name="button" maxlength="30"></label>
+      <label>Booking phone number <input name="phone" type="tel" inputmode="tel"></label>
+      <div class="wide save">
+        <button class="btn dark">Save changes</button>
+        <a href="/#event" target="_blank">View website</a>
+        <p class="note" role="status"></p>
+      </div>
+    </form>
+
+    <h2>Preview</h2>
+    <div id="preview" inert></div>
+  </div>
+</main>
+<script type="module" src="/admin.js"></script>
+</body>
+</html>

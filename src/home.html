@@ -13,11 +13,11 @@
 <meta property="og:url" content="https://midtownevents.in/">
 <meta property="og:image" content="https://midtownevents.in/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Young+Serif&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,7 +37,7 @@
 
 <div class="top">
   <header class="wrap bar">
-    <a href="/" aria-label="Midtown Events, home"><img class="logo" src="assets/logo.webp" width="720" height="230" alt="Midtown Events"></a>
+    <a href="/" aria-label="Midtown Events, home"><img class="logo" src="/assets/logo.webp" width="720" height="230" alt="Midtown Events"></a>
     <nav aria-label="Main">
       <a href="#services">What we do</a>
       <a href="#about">About</a>
@@ -53,26 +53,15 @@
       <p>Midtown Events plans and runs events across Tamil Nadu, from two-day shopping carnivals to business conclaves and family weddings.</p>
       <p class="actions">
         <a class="btn" href="#contact">Plan an event</a>
-        <a class="btn line" href="#carnival" data-until-carnival>Book a carnival stall</a>
+        <!-- slot:eventButton -->
       </p>
     </div>
-    <img class="emblem" src="assets/emblem.webp" width="607" height="640" alt="">
+    <img class="emblem" src="/assets/emblem.webp" width="607" height="640" alt="">
   </section>
 </div>
 
 <main id="main">
-  <!-- This section hides itself after the date in data-ends. For the next carnival, update the text and that date. -->
-  <section class="carnival" id="carnival" data-ends="2027-01-30T21:00:00+05:30">
-    <div class="wrap">
-      <h2>Midtown Carnival 2027</h2>
-      <p class="date">29 &amp; 30 January</p>
-      <div class="detail">
-        <p>Friday and Saturday, 11 am to 9 pm<br>Hotel Cenneys Gateway, Salem</p>
-        <p>Stall bookings are open. Bring your brand and meet the city’s shoppers in person.</p>
-        <a class="btn dark" href="tel:+918072204909">Book a stall: 80722 04909</a>
-      </div>
-    </div>
-  </section>
+  <!-- slot:event -->
 
   <section class="wrap block" id="services">
     <h2>What we do</h2>
@@ -104,19 +93,19 @@
     </div>
     <ul class="forums">
       <li>
-        <img src="assets/forum-salem.webp" width="900" height="506" loading="lazy" alt="">
+        <img src="/assets/forum-salem.webp" width="900" height="506" loading="lazy" alt="">
         <h3>Salem Entrepreneurs Forum</h3>
         <p>Founders, manufacturers and trade leaders from Salem and the Kongu region, in textiles, steel, sago, jewellery and more.</p>
         <a href="https://sef.midtownevents.in">Visit the Salem forum</a>
       </li>
       <li>
-        <img src="assets/forum-coimbatore.webp" width="900" height="506" loading="lazy" alt="">
+        <img src="/assets/forum-coimbatore.webp" width="900" height="506" loading="lazy" alt="">
         <h3>Coimbatore Entrepreneurs Forum</h3>
         <p>Founders, manufacturers and technology leaders from Coimbatore, in textiles, pumps, foundry, engineering and IT.</p>
         <a href="https://cef.midtownevents.in">Visit the Coimbatore forum</a>
       </li>
       <li>
-        <img src="assets/forum-erode.webp" width="900" height="506" loading="lazy" alt="">
+        <img src="/assets/forum-erode.webp" width="900" height="506" loading="lazy" alt="">
         <h3>Erode Entrepreneurs Forum</h3>
         <p>Founders, traders and manufacturers from Erode, Bhavani, Gobichettipalayam and Perundurai, in textiles, turmeric and handlooms.</p>
         <a href="https://eef.midtownevents.in">Visit the Erode forum</a>
@@ -132,7 +121,7 @@
     <a class="phone" href="tel:+919790834612">+91 97908 34612</a>
     <dl class="contacts">
       <div><dt>Email</dt><dd><a href="mailto:midtownevents10@gmail.com">midtownevents10@gmail.com</a></dd></div>
-      <div data-until-carnival><dt>Carnival stalls</dt><dd><a href="tel:+918072204909">+91 80722 04909</a></dd></div>
+      <!-- slot:eventContact -->
       <div><dt>Entrepreneurs forums</dt><dd><a href="tel:+919363536239">+91 93635 36239</a></dd></div>
       <div><dt>Follow us</dt><dd><a href="https://www.instagram.com/midtowneventss">Instagram</a> <a href="https://www.facebook.com/Midtownevents/">Facebook</a> <a href="https://whatsapp.com/channel/0029Va6RxOJ8kyyOpqngkN1N">WhatsApp channel</a></dd></div>
     </dl>
@@ -140,13 +129,5 @@
   </div>
 </footer>
 
-<script>
-  // Once the carnival is over, remove its section and links.
-  const carnival = document.getElementById('carnival');
-  if (Date.now() > Date.parse(carnival.dataset.ends)) {
-    carnival.remove();
-    document.querySelectorAll('[data-until-carnival]').forEach((el) => el.remove());
-  }
-</script>
 </body>
 </html>
